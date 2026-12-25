@@ -31,7 +31,7 @@ flutter:
   assets:
     - assets/fonts/FiraCode-OFL.txt
     - assets/fonts/MaterialSymbols-LICENSE.txt
-    - android/app/src/main/res/drawable-nodpi/flux_logo.png
+    - android/app/src/main/res/drawable-nodpi/subzero_logo.png
     - assets/fonts/Outfit-OFL.txt
     - assets/fonts/WorkSans-OFL.txt
 

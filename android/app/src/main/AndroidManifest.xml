@@ -4,7 +4,7 @@
     <application android:allowBackup="false" android:usesCleartextTraffic="false"
         android:label="Subzero"
         android:name="${applicationName}"
-        android:icon="@drawable/flux_launcher">
+        android:icon="@drawable/subzero_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"

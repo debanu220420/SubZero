@@ -20,7 +20,7 @@ import 'live_voice.dart';
 import 'voice_sheet.dart';
 import 'report_dialog.dart';
 
-const _logoAsset = "android/app/src/main/res/drawable-nodpi/flux_logo.png";
+const _logoAsset = "android/app/src/main/res/drawable-nodpi/subzero_logo.png";
 
 void main() => runApp(const FluxApp());
 

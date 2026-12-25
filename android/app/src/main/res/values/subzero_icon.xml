@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="subzero_icon_background">#080808</color>
+    <item type="drawable" name="subzero_launcher">@drawable/subzero_logo</item>
+</resources>

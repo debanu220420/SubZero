@@ -5,5 +5,5 @@
         android:width="88dp"
         android:height="88dp"
         android:gravity="center"
-        android:drawable="@drawable/flux_logo" />
+        android:drawable="@drawable/subzero_logo" />
 </layer-list>
