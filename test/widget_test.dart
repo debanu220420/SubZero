@@ -6,7 +6,8 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
-import 'package:flux_ai/main.dart';
+import 'package:subzero/main.dart';
+import 'package:subzero/glass_effort_selector.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,16 +41,20 @@ void main() {
     await tester.pumpWidget(const FluxApp());
     await tester.pumpAndSettle();
     expect(find.text('Qwen2.5 0.5B'), findsOneWidget);
-    expect(find.text('Message Flux…'), findsOneWidget);
+    expect(find.text('Message Subzero…'), findsOneWidget);
     await tester.tap(find.byTooltip('Temporary chat'));
     await tester.pumpAndSettle();
     expect(find.text('Temporary chat'), findsOneWidget);
     expect(find.text('Temporary · not saved on this device'), findsOneWidget);
   });
 
-  testWidgets('reasoning regulator defaults to Medium and adjusts to Max', (
+  testWidgets('glass effort switcher defaults to Medium and adjusts to Max', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     const model = 'nvidia/nemotron-3.5-lightning-30b-a3b';
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
@@ -73,16 +78,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Reasoning Effort'));
     await tester.pumpAndSettle();
-    final medium = find.widgetWithText(ChoiceChip, 'Medium');
-    final max = find.widgetWithText(ChoiceChip, 'Max');
-    expect(tester.widget<ChoiceChip>(medium).selected, isTrue);
-    expect(find.widgetWithText(ChoiceChip, 'Very High'), findsOneWidget);
-    final slider = find.byType(Slider);
-    await tester.dragFrom(tester.getCenter(slider), const Offset(350, 0));
+    final selector = find.byType(GlassEffortSelector);
+    expect(tester.widget<GlassEffortSelector>(selector).selectedIndex, 1);
+    expect(
+      find.descendant(of: selector, matching: find.text('Very High')),
+      findsOneWidget,
+    );
+    final track = tester.getRect(selector);
+    await tester.dragFrom(track.center, Offset(track.width * .8, 0));
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(max).selected, isTrue);
-    await tester.tap(find.text('Done'));
+    expect(tester.widget<GlassEffortSelector>(selector).selectedIndex, 4);
+    await tester.tapAt(const Offset(10, 80));
     await tester.pumpAndSettle();
+    expect(selector, findsNothing);
     expect(find.text('Max'), findsOneWidget);
   });
 
@@ -207,6 +215,7 @@ void main() {
       await tester.pumpWidget(const FluxApp());
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'Hi');
+      await tester.pump();
       await tester.tap(find.byTooltip('Send'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 200));
@@ -219,6 +228,7 @@ void main() {
 
       started = false;
       await tester.enterText(find.byType(TextField).last, 'Long answer');
+      await tester.pump();
       await tester.tap(find.byTooltip('Send'));
       await tester.pump();
       expect(started, true);
@@ -346,6 +356,7 @@ void main() {
 
       Future<void> draft(String text) async {
         await tester.enterText(find.byType(TextField).last, text);
+        await tester.pump();
         await tester.tap(find.byTooltip('Send'));
         await tester.pumpAndSettle();
       }

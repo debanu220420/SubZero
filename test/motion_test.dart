@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flux_ai/motion.dart';
+import 'package:subzero/motion.dart';
 
 void main() {
   for (final reduced in [false, true]) {

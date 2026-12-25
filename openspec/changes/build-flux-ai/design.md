@@ -1,6 +1,6 @@
 ## Context
 
-See docs/Flux_AI_PRD.md, docs/Flux_AI_TRD.md and the supplied Stitch export. The source of truth for capability is runtime readiness, not visual mock data.
+See docs/Subzero_PRD.md, docs/Subzero_TRD.md and the supplied Stitch export. The source of truth for capability is runtime readiness, not visual mock data.
 
 ## Goals / Non-Goals
 

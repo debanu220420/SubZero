@@ -26,7 +26,7 @@ class LocalRuntime(private val context:Context,private val send:(Map<String,Any>
 
     private fun blocked(): String? = when {
         !loaded -> "The Android native inference library failed to load (${Build.SUPPORTED_ABIS.firstOrNull() ?: "unknown ABI"})."
-        model.length() != size && !bundled() -> "The Qwen model asset is missing. Install the full ARM64 Flux AI APK."
+        model.length() != size && !bundled() -> "The Qwen model asset is missing. Install the full ARM64 Subzero APK."
         hot() -> "The phone is too hot for local generation. Let it cool and retry."
         else -> null
     }

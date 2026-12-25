@@ -42,7 +42,7 @@ The system SHALL support the configured Responses endpoint and require an explic
 
 #### Scenario: Incomplete response
 - **WHEN** a Responses stream fails or disconnects before a completed event
-- **THEN** already delivered text remains visible and Flux AI does not replay the request
+- **THEN** already delivered text remains visible and Subzero does not replay the request
 
 #### Scenario: Unsupported PDF destination
 - **WHEN** a PDF is selected with a model without declared PDF support
@@ -53,17 +53,17 @@ The system SHALL limit experimental realtime sessions to an explicitly approved 
 
 #### Scenario: User interrupts playback
 - **WHEN** the user interrupts a realtime reply
-- **THEN** Flux AI stops queued audio and asks the provider to retain only the played portion
+- **THEN** Subzero stops queued audio and asks the provider to retain only the played portion
 
 #### Scenario: App leaves the foreground
 - **WHEN** an active session loses the foreground
-- **THEN** capture and playback stop and Flux AI closes the realtime connection
+- **THEN** capture and playback stop and Subzero closes the realtime connection
 
 ### Requirement: Install-time offline model
 The system SHALL include the verified Qwen model in the Android package delivered at installation.
 
 #### Scenario: Fresh Play installation in airplane mode
-- **WHEN** a supported device completes installation and starts Flux AI with networking disabled
+- **WHEN** a supported device completes installation and starts Subzero with networking disabled
 - **THEN** the app can read and verify the installed model before generating text
 
 

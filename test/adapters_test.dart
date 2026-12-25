@@ -4,13 +4,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flux_ai/core/engine.dart';
-import 'package:flux_ai/core/models.dart';
-import 'package:flux_ai/core/platform.dart';
-import 'package:flux_ai/core/realtime.dart';
-import 'package:flux_ai/core/reporting.dart';
-import 'package:flux_ai/core/transport.dart';
-import 'package:flux_ai/core/routing.dart';
+import 'package:subzero/core/engine.dart';
+import 'package:subzero/core/models.dart';
+import 'package:subzero/core/platform.dart';
+import 'package:subzero/core/realtime.dart';
+import 'package:subzero/core/reporting.dart';
+import 'package:subzero/core/transport.dart';
+import 'package:subzero/core/routing.dart';
 
 Provider gateway({bool pdf = false}) => Provider(
   id: 'test',

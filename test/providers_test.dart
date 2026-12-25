@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flux_ai/core/engine.dart';
-import 'package:flux_ai/core/models.dart';
-import 'package:flux_ai/core/platform.dart';
-import 'package:flux_ai/core/routing.dart' as routing;
-import 'package:flux_ai/providers.dart';
+import 'package:subzero/core/engine.dart';
+import 'package:subzero/core/models.dart';
+import 'package:subzero/core/platform.dart';
+import 'package:subzero/core/routing.dart' as routing;
+import 'package:subzero/providers.dart';
 
 class _Vault extends NativePlatform {
   final values = <String, String>{};

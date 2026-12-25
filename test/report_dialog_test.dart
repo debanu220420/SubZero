@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flux_ai/core/reporting.dart';
-import 'package:flux_ai/report_dialog.dart';
+import 'package:subzero/core/reporting.dart';
+import 'package:subzero/report_dialog.dart';
 
 class TestReporting extends Reporting {
   TestReporting() : super('https://reports.example.invalid/submit');

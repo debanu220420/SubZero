@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flux_ai/core/models.dart';
-import 'package:flux_ai/core/engine.dart';
-import 'package:flux_ai/core/routing.dart';
+import 'package:subzero/core/models.dart';
+import 'package:subzero/core/engine.dart';
+import 'package:subzero/core/routing.dart';
 
 Provider provider({
   Protocol protocol = Protocol.openai,

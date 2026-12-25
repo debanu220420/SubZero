@@ -14,7 +14,7 @@ import 'core/models.dart';
 import 'core/platform.dart';
 import 'core/routing.dart' as routing;
 import 'core/engine.dart';
-import 'effort_regulator.dart';
+import 'glass_effort_selector.dart';
 import 'providers.dart';
 import 'live_voice.dart';
 import 'voice_sheet.dart';
@@ -34,7 +34,7 @@ class _FluxAppState extends State<FluxApp> {
   ThemeMode mode = ThemeMode.system;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Flux AI',
+    title: 'Subzero',
     debugShowCheckedModeBanner: false,
     themeMode: mode,
     theme: fluxTheme(false),
@@ -162,6 +162,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   final router = routing.Router();
   late final Engine engine = Engine(native, router);
   final composer = TextEditingController(), scroll = ScrollController();
+  final composerSurface = GlobalKey();
   final List<Attachment> attachments = [];
   List<Provider> providers = [];
   List<Conversation> history = [];
@@ -909,43 +910,110 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     if (value != null && mounted) setState(() => options = value);
   }
 
-  void showEffort() {
+  void showEffort(BuildContext anchor) {
     final provider = selectedProvider;
     if (provider == null || !provider.supportsEffort(selection.model)) {
       toast('Reasoning effort is unavailable for the selected model.');
       return;
     }
-    showModalBottomSheet<void>(
+    final levels = provider.effortLevels(selection.model);
+    final surface =
+        composerSurface.currentContext!.findRenderObject()! as RenderBox;
+    final button = anchor.findRenderObject()! as RenderBox;
+    final width = surface.size.width;
+    final origin = surface.localToGlobal(Offset.zero);
+    final center = button.localToGlobal(button.size.center(Offset.zero));
+    final allowOff = provider.usesNimThinking(selection.model);
+    final reset = allowOff ? Effort.off : null;
+
+    showGeneralDialog<void>(
       context: context,
-      sheetAnimationStyle: fluxSheetMotion(context),
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (c) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+      barrierDismissible: true,
+      barrierLabel: 'Close reasoning effort',
+      barrierColor: Colors.transparent,
+      requestFocus: false,
+      transitionDuration: fluxMotion(
+        context,
+        const Duration(milliseconds: 280),
+      ),
+      pageBuilder: (dialog, _, _) => StatefulBuilder(
+        builder: (dialog, update) {
+          final colors = Theme.of(dialog).colorScheme;
+          final top = (origin.dy - 92).clamp(
+            MediaQuery.paddingOf(dialog).top,
+            double.infinity,
+          );
+          void select(Effort? effort) {
+            if (!mounted) return;
+            setState(() {
+              options = GenerationOptions(
+                effort: effort,
+                system: options.system,
+                maxTokens: options.maxTokens,
+                temperature: options.temperature,
+              );
+            });
+            update(() {});
+          }
+
+          return Stack(
             children: [
-              const ListTile(title: Text('Reasoning Effort')),
-              EffortRegulator(
-                levels: provider.effortLevels(selection.model),
-                initialEffort: options.effort,
-                allowOff: provider.usesNimThinking(selection.model),
-                onChanged: (effort) {
-                  if (!mounted) return;
-                  setState(() {
-                    options = GenerationOptions(
-                      effort: effort,
-                      system: options.system,
-                      maxTokens: options.maxTokens,
-                      temperature: options.temperature,
-                    );
-                  });
-                },
+              Positioned(
+                top: top,
+                left: origin.dx,
+                width: width,
+                child: Material(
+                  color: Colors.transparent,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      GlassEffortSelector(
+                        options: [for (final effort in levels) effort.label],
+                        selectedIndex: levels.indexOf(
+                          options.effort ?? Effort.off,
+                        ),
+                        onChanged: (index) => select(levels[index]),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton(
+                          style: TextButton.styleFrom(
+                            backgroundColor: colors.surfaceContainerHigh,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          onPressed: () {
+                            select(reset);
+                            Navigator.of(dialog).pop();
+                          },
+                          child: Text(allowOff ? 'Off' : 'Model default'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
-          ),
-        ),
+          );
+        },
       ),
+      transitionBuilder: (dialog, animation, _, child) {
+        final viewport = MediaQuery.sizeOf(dialog);
+        final scale = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack,
+        );
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween(begin: .87, end: 1.0).animate(scale),
+            alignment: Alignment(
+              center.dx / viewport.width * 2 - 1,
+              center.dy / viewport.height * 2 - 1,
+            ),
+            child: child,
+          ),
+        );
+      },
     );
   }
 
@@ -1093,7 +1161,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  'Flux AI',
+                  'Subzero',
                   style: Theme.of(context).textTheme.headlineSmall,
                 ),
               ],
@@ -1329,7 +1397,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Flux',
+                    'Subzero',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: colors.primary,
@@ -1526,11 +1594,31 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               ),
             ),
           Container(
+            key: composerSurface,
             decoration: BoxDecoration(
-              color: colors.surfaceContainer,
-              borderRadius: BorderRadius.circular(28),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.surfaceContainerLowest,
+                  Color.alphaBlend(
+                    colors.primary.withValues(alpha: .085),
+                    colors.surfaceContainer,
+                  ),
+                  colors.surfaceContainerHigh,
+                ],
+              ),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: colors.primary.withValues(alpha: .30)),
+              boxShadow: [
+                BoxShadow(
+                  color: colors.primary.withValues(alpha: .10),
+                  blurRadius: 15,
+                  offset: const Offset(0, 5),
+                ),
+              ],
             ),
-            padding: const EdgeInsets.fromLTRB(12, 6, 8, 8),
+            padding: const EdgeInsets.fromLTRB(10, 6, 8, 8),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1552,7 +1640,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                   maxLines: 5,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: const InputDecoration(
-                    hintText: 'Message Flux…',
+                    hintText: 'Message Subzero…',
                     filled: false,
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.fromLTRB(12, 12, 12, 4),
@@ -1563,42 +1651,106 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                     IconButton(
                       onPressed: busy ? null : attach,
                       tooltip: 'Attach file',
-                      icon: const Icon(FluxIcons.addCircleOutline),
+                      icon: const Icon(FluxIcons.attachFile),
                     ),
-                    IconButton(
-                      onPressed: busy ? null : showEffort,
-                      tooltip: 'Reasoning Effort',
-                      icon: const Icon(FluxIcons.psychologyOutlined),
-                    ),
-                    if (options.effort != null)
-                      Text(
-                        options.effort!.label,
-                        style: const TextStyle(fontSize: 12),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Builder(
+                          builder: (anchor) => Tooltip(
+                            message: 'Reasoning Effort',
+                            child: OutlinedButton(
+                              onPressed: busy ? null : () => showEffort(anchor),
+                              style: OutlinedButton.styleFrom(
+                                backgroundColor: colors.surfaceContainerLowest,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                                side: BorderSide(color: colors.outlineVariant),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.bolt,
+                                    size: 18,
+                                    color: colors.primary,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  const Text('Effort'),
+                                  if (options.effort case final effort?) ...[
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: AnimatedSwitcher(
+                                        duration: fluxMotion(
+                                          context,
+                                          const Duration(milliseconds: 190),
+                                        ),
+                                        child: DecoratedBox(
+                                          key: ValueKey(effort),
+                                          decoration: BoxDecoration(
+                                            color: colors.primaryContainer,
+                                            borderRadius: BorderRadius.circular(
+                                              20,
+                                            ),
+                                          ),
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 5,
+                                              vertical: 2,
+                                            ),
+                                            child: Text(
+                                              effort.label,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                color:
+                                                    colors.onPrimaryContainer,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
-                    const Spacer(),
+                    ),
                     IconButton(
                       onPressed: busy ? null : openVoice,
                       tooltip: 'Voice',
-                      icon: const Icon(FluxIcons.graphicEq),
+                      icon: const Icon(FluxIcons.mic),
                     ),
-                    IconButton.filled(
-                      onPressed: busy ? (cancelling ? null : stop) : send,
-                      tooltip: busy ? 'Stop' : 'Send',
-                      style: IconButton.styleFrom(
-                        minimumSize: const Size(48, 48),
-                      ),
-                      icon: AnimatedSwitcher(
-                        duration: fluxMotion(
-                          context,
-                          const Duration(milliseconds: 140),
+                    ValueListenableBuilder(
+                      valueListenable: composer,
+                      builder: (context, draft, _) => IconButton.filled(
+                        onPressed: busy
+                            ? (cancelling ? null : stop)
+                            : (draft.text.trim().isNotEmpty ||
+                                      attachments.isNotEmpty
+                                  ? send
+                                  : null),
+                        tooltip: busy ? 'Stop' : 'Send',
+                        style: IconButton.styleFrom(
+                          minimumSize: const Size(48, 48),
                         ),
-                        switchInCurve: Curves.easeOut,
-                        switchOutCurve: Curves.easeIn,
-                        child: Icon(
-                          busy
-                              ? FluxIcons.stopRounded
-                              : FluxIcons.arrowUpwardRounded,
-                          key: ValueKey(busy),
+                        icon: AnimatedSwitcher(
+                          duration: fluxMotion(
+                            context,
+                            const Duration(milliseconds: 140),
+                          ),
+                          switchInCurve: Curves.easeOut,
+                          switchOutCurve: Curves.easeIn,
+                          child: Icon(
+                            busy
+                                ? FluxIcons.stopRounded
+                                : FluxIcons.arrowUpwardRounded,
+                            key: ValueKey(busy),
+                          ),
                         ),
                       ),
                     ),

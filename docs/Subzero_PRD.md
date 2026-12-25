@@ -1,12 +1,12 @@
-# Flux AI — Product Requirements Document (PRD)
+# Subzero — Product Requirements Document (PRD)
 
 **Version:** 1.0 | **Date:** 18 December 2026  
 **Status:** Proposed implementation baseline | **Platform:** Android 17 (API 37)  
-**Companion:** Flux_AI_TRD.md | **Source:** Flux_AI_Prebuild_Plan.md, revision 2.1
+**Companion:** Subzero_TRD.md | **Source:** Subzero_Prebuild_Plan.md, revision 2.1
 
 ## 1. Product summary
 
-Flux AI is a lightweight, local-first personal AI playground for Android. Users can talk to a bundled Qwen 0.5B model completely offline, connect their own AI API keys and custom gateway URLs, and use one conversational interface across supported providers. The product combines everyday AI chat with technical control over models, multiple keys, routing, reasoning effort, attachments, voice, privacy and usage.
+Subzero is a lightweight, local-first personal AI playground for Android. Users can talk to a bundled Qwen 0.5B model completely offline, connect their own AI API keys and custom gateway URLs, and use one conversational interface across supported providers. The product combines everyday AI chat with technical control over models, multiple keys, routing, reasoning effort, attachments, voice, privacy and usage.
 
 **Product promise:** install once, start chatting offline, add cloud providers when desired, and always understand which model and destination handled each response.
 
@@ -52,7 +52,7 @@ P0 is the reliable core and internal alpha acceptance. P1 completes the usable b
 
 - Android 17 targeting, proposed minimum Android 10/API 29, initial ARM64 support. Final supported device matrix depends on runtime testing.
 - Qwen2.5-0.5B-Instruct Q4_K_M GGUF is the initial local model. The official file is approximately 491 MB. The installation must include the assets before the app promises offline-first readiness. App-shell and model sizes are reported separately.
-- Users supply authorized API credentials and a permitted gateway. Flux AI does not provide free cloud inference or bypass shared quotas.
+- Users supply authorized API credentials and a permitted gateway. Subzero does not provide free cloud inference or bypass shared quotas.
 - Speech, tools, attachments and reasoning parameters depend on actual model/provider capabilities. Local Qwen is text-only.
 - A network-accessible reporting destination must be available before public distribution. No central inference backend is required.
 - The proposed design style and name are working decisions. Confirm app name availability, distribution identity, and final design assets before publishing.
@@ -218,5 +218,5 @@ Timeline assumes a part-time individual developer and is illustrative. Release r
 
 ## 11. Antigravity handoff
 
-Place this PRD and Flux_AI_TRD.md in the project root or docs directory and use both as the implementation contract. Use the FR/NFR identifiers for tasks and acceptance tests. Preserve priority ordering and report unmet requirements explicitly. Start with the smallest working vertical slice and evidence from actual tests before expanding. Implement real integrations only when the capability is available. Use mocks only in clearly identified tests/developer fixtures. Refer to the TRD for architecture, data models, security boundaries, technical contracts and benchmark protocol.
+Place this PRD and Subzero_TRD.md in the project root or docs directory and use both as the implementation contract. Use the FR/NFR identifiers for tasks and acceptance tests. Preserve priority ordering and report unmet requirements explicitly. Start with the smallest working vertical slice and evidence from actual tests before expanding. Implement real integrations only when the capability is available. Use mocks only in clearly identified tests/developer fixtures. Refer to the TRD for architecture, data models, security boundaries, technical contracts and benchmark protocol.
 

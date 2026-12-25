@@ -1,6 +1,6 @@
 ## Why
 
-Build Flux AI as a private-by-default, lightweight Android playground for user-owned AI gateways with a local-first inference option and clear capability boundaries.
+Build Subzero as a private-by-default, lightweight Android playground for user-owned AI gateways with a local-first inference option and clear capability boundaries.
 
 ## What Changes
 

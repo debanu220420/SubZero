@@ -1,8 +1,8 @@
-# Flux AI — Technical Requirements Document (TRD)
+# Subzero — Technical Requirements Document (TRD)
 
 **Version:** 1.0 | **Date:** 18 December 2026  
 **Status:** Pre-build implementation baseline  
-**Companion:** Flux_AI_PRD.md | **Detailed research baseline:** Flux_AI_Prebuild_Plan.md, revision 2.1
+**Companion:** Subzero_PRD.md | **Detailed research baseline:** Subzero_Prebuild_Plan.md, revision 2.1
 
 ## 1. Engineering objectives
 
@@ -61,8 +61,8 @@ flowchart TD
 ```text
 flux-ai/
   docs/
-    Flux_AI_PRD.md
-    Flux_AI_TRD.md
+    Subzero_PRD.md
+    Subzero_TRD.md
     architecture.md
     privacy-data-map.md
     release-checklist.md
