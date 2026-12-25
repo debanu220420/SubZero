@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="flux_icon_background">#0B1121</color>
+    <item type="drawable" name="flux_launcher">@drawable/flux_logo</item>
+</resources>

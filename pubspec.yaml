@@ -1,0 +1,37 @@
+name: flux_ai
+description: Private, local-first AI playground for custom gateways.
+publish_to: none
+version: 1.8.1+11
+environment:
+  sdk: ^3.14.3
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.2.0
+  flutter_markdown: ^0.7.7+1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit.ttf
+    - family: Work Sans
+      fonts:
+        - asset: assets/fonts/WorkSans.ttf
+    - family: Fira Code
+      fonts:
+        - asset: assets/fonts/FiraCode.ttf
+    - family: Material Symbols Outlined
+      fonts:
+        - asset: assets/fonts/MaterialSymbolsOutlined.ttf
+  assets:
+    - assets/fonts/FiraCode-OFL.txt
+    - assets/fonts/MaterialSymbols-LICENSE.txt
+    - android/app/src/main/res/drawable-nodpi/flux_logo.png
+    - assets/fonts/Outfit-OFL.txt
+    - assets/fonts/WorkSans-OFL.txt
+
