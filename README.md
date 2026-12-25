@@ -1,10 +1,28 @@
-# Flux AI
-A private-first AI playground for Android 17 (API 37), targeting ARM64 and supporting Android 7+ where platform capabilities permit. This is an internal, release-mode engineering build, not a production release.
+# Flux AI (v1.8.1)
 
-## Run the existing build
-The current standalone ARM64 APK is at `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`. The APK is signed with the Android development key for internal testing. Install only on your own ARM64 test device; Android 17/API 37 and device voice support still need physical verification.
+Flux AI is an Android playground for your own AI gateways and on-device chat with bundled Qwen2.5 0.5B. The current build targets ARM64 devices and supports Android 7+ where platform capabilities permit.
 
-## Build from the source export
+## Key features
+
+- **Multi-provider chat** with custom HTTPS gateways, model discovery, and streaming.
+- **Multi-key routing** with configurable key selection and shared-quota handling.
+- **On-device Qwen** for text chat offline.
+- **Animated reasoning dial** with Medium as the default and five levels for compatible NVIDIA NIM models.
+- **Attachments and voice** with model-dependent input support and on-device speech where available.
+- **Temporary chat** with local history controls and a cloud destination confirmation.
+
+## Installation
+
+See [GitHub Releases](https://github.com/debanu220420/Flux-AI/releases) for published ARM64 APKs. To build a test APK from this checkout, follow the Quick start below.
+
+## Quick start
+
+```powershell
+git clone https://github.com/debanu220420/Flux-AI.git
+cd Flux-AI
+```
+
+### Build the APK
 Prerequisites: Flutter 3.50.3 / Dart 3.14.3, Java 21, Android SDK API 37, NDK 29.0.14206865, CMake 3.31.6, Git and Rust. Add Flutter and Rust to PATH. In PowerShell:
 
 ```powershell
@@ -20,6 +38,10 @@ The repository omits the 491,400,032-byte model and generated native binaries; t
 - Manage keys: add multiple distinct credentials, configure key-selection strategy. Shared quota is the default. Only enable independent quota rotation if permitted by the provider.
 - Choose model or Auto cloud. The app confirms the destination before each cloud request. Local Qwen never falls back to cloud.
 - Use the composer attachment, effort and voice controls. Text/code and configured vision image requests are supported; raw file bytes are not retained in saved history.
+
+## Credentials and local files
+
+Enter provider keys inside Flux AI. Android Keystore protects the credentials stored on the device. Keep signing keys, local SDK settings, and provider credentials out of Git.
 
 ## Architecture
 Flutter UI and provider transport (asynchronous HTTP/SSE, bounded request size and retries) -> Rust C ABI for key ranking -> Android MethodChannel for AES-GCM Keystore vault, SQLite, file picker, speech recognition and TTS. Kotlin native runtime invokes pinned llama.cpp through JNI. The default GGUF is embedded in the APK. It is verified during extraction to app-private no-backup storage and memory-mapped during inference.
