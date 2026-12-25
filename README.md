@@ -1,4 +1,4 @@
-# Flux AI (v1.8.1)
+# Flux AI
 
 Flux AI is an Android playground for your own AI gateways and on-device chat with bundled Qwen2.5 0.5B. The current build targets ARM64 devices and supports Android 7+ where platform capabilities permit.
 
