@@ -57,5 +57,10 @@ Flux AI supports in-app response reporting. Set `FLUX_REPORT_URL` at build time 
 - Flutter 3.50's bundled Material API and flutter_markdown are deprecated; they remain functional in this pinned build. Migrate after the MVP.
  
 ## References and assets
-See [product requirements](docs/Flux_AI_PRD.md), [technical requirements](docs/Flux_AI_TRD.md), and [OpenSpec](openspec/). Qwen 2.5 0.5B Instruct GGUF Apache-2.0: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67 . llama.cpp MIT: https://github.com/ggml-org/llama.cpp/tree/3740a6b6097193dd048f37b678ca900887a868f7 . Work Sans/Outfit OFL: included under assets/fonts. All third-party notices are retained.
 
+- [Product requirements](docs/Flux_AI_PRD.md)
+- [Technical requirements](docs/Flux_AI_TRD.md)
+- [OpenSpec](openspec/)
+- [Qwen2.5 0.5B Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) (Apache 2.0)
+- [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/3740a6b6097193dd048f37b678ca900887a868f7) (MIT)
+- [Font assets and licenses](assets/fonts/)
